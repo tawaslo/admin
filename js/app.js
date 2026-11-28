@@ -6,7 +6,7 @@ import { Repo, GitHubError } from './github.js';
 import { validateRecord, retiredRecord, generateCode, displayCode, localMobile, normalizeEgyptMobile, linkType, splitLinks, LINKS_MAX } from './rules.js';
 import { stickerSvg, stickerPng, qrSvg, svgToPng, download } from './sticker.js';
 
-const DEFAULTS = { owner: 'shamelbyvezeeta', repo: 'tawaslo', site: 'https://shamelbyvezeeta.github.io/tawaslo' };
+const DEFAULTS = { owner: 'tawaslo', repo: 'tawaslo.github.io', site: 'https://tawaslo.github.io' };
 const K_CFG = 'tawaslo_admin_cfg', K_TOKEN = 'tawaslo_admin_token';
 
 // ---------- storage (always guarded: private windows can throw) ----------
@@ -406,7 +406,7 @@ function viewLogin() {
   <details class="more" style="margin-top:18px"><summary>إزاي أعمل المفتاح؟ (مرة واحدة)</summary>
     <ol class="steps">
       <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token جديد ↗</a></li>
-      <li>الاسم: <code>Tawaslo admin</code>، والمدة اللي تريحك (مثلًا سنة).</li>
+      <li>الاسم: <code>Tawaslo admin</code>، و Resource owner: <code>${esc(S.cfg.owner)}</code>، والمدة اللي تريحك (مثلًا سنة).</li>
       <li>Repository access: <b>Only select repositories</b> واختار <code>${esc(S.cfg.repo)}</code>.</li>
       <li>Permissions: <code>Contents</code> = Read and write، و <code>Actions</code> = Read and write.</li>
       <li>دوس <b>Generate token</b> وانسخه والزقه هنا.</li>
