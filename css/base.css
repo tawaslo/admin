@@ -1,0 +1,127 @@
+/* Tawaslo — design tokens, fonts and shared components (public + admin) */
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/manrope-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 600; src: url(../fonts/manrope-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/manrope-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/manrope-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/manrope-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/manrope-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Alexandria"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/alexandria-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "Alexandria"; font-style: normal; font-display: swap; font-weight: 500; src: url(../fonts/alexandria-arabic-500-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "Alexandria"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/alexandria-arabic-700-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "Alexandria"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/alexandria-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD; }
+@font-face { font-family: "Alexandria"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/alexandria-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD; }
+
+:root {
+  /* Tawaslo brand palette */
+  --sky: #22C3E6;
+  --violet: #8B5CF6;
+  --night: #0F1B2D;
+  --mist: #F4F8FB;
+  --grad: linear-gradient(135deg, #22C3E6, #8B5CF6);
+  /* Component aliases (names kept from the shared component library) */
+  --navy: var(--night);
+  --coral: var(--sky);
+  --lavender: var(--violet);
+  --cream: var(--mist);
+  /* Derived neutrals (tints of night & mist only) */
+  --ink: #0F1B2D;
+  --ink-2: #3C4A5C;
+  --muted: #66758A;
+  --line: #E1E8EF;
+  --line-strong: #CBD5DF;
+  --surface: #FFFFFF;
+  --surface-2: #F7FAFC;
+  --coral-soft: #DDF5FB;
+  --lavender-soft: #EEE8FE;
+  --navy-soft: #E6EBF1;
+  /* Functional status colours (UI feedback only — not brand colours) */
+  --ok: #1E7A50;  --ok-soft: #E3F4EA;
+  --warn: #9A5B00; --warn-soft: #FFF1D6;
+  --bad: #B3261E; --bad-soft: #FCE8E6;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(31,34,44,.06), 0 6px 20px -8px rgba(31,34,44,.12);
+  --font-latin: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-arabic: "Alexandria", "Manrope", system-ui, sans-serif;
+  --focus: 0 0 0 3px rgba(139,92,246,.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--font-latin); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+html[lang="ar"] body { font-family: var(--font-arabic); font-size: 14.5px; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; color: var(--navy); font-weight: 800; letter-spacing: -0.01em; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { font-weight: 700; letter-spacing: 0; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: .86em; }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Buttons — sky fill uses night text for AA contrast */
+.btn { --b: var(--surface); --c: var(--navy); --bd: var(--line-strong); display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 40px; padding: .55em 1.05em; border-radius: 999px; border: 1px solid var(--bd); background: var(--b); color: var(--c); font: inherit; font-weight: 700; font-size: .93rem; text-decoration: none; cursor: pointer; transition: transform .08s ease, background-color .15s ease, border-color .15s ease; white-space: nowrap; }
+.btn:hover { border-color: var(--navy); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { --b: var(--coral); --c: var(--navy); --bd: var(--coral); }
+.btn-primary:hover { --b: #4FD0EC; --bd: #4FD0EC; }
+.btn-dark { --b: var(--navy); --c: var(--cream); --bd: var(--navy); }
+.btn-dark:hover { --b: #1C2B42; }
+.btn-ghost { --b: transparent; --bd: transparent; }
+.btn-ghost:hover { --b: var(--navy-soft); --bd: transparent; }
+.btn-danger { --b: var(--bad-soft); --c: var(--bad); --bd: #F3C3BE; }
+.btn-danger:hover { --bd: var(--bad); }
+.btn-sm { min-height: 32px; padding: .35em .8em; font-size: .85rem; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* Badges */
+.badge { display: inline-flex; align-items: center; gap: .35em; padding: .18em .62em; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--navy-soft); color: var(--navy); white-space: nowrap; line-height: 1.5; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
+.badge-plain::before { display: none; }
+.badge-generated { background: var(--navy-soft); color: var(--ink-2); }
+.badge-available, .badge-released, .badge-listed { background: var(--lavender-soft); color: #4B3592; }
+.badge-assigned, .badge-pending, .badge-not_set, .badge-new { background: var(--warn-soft); color: var(--warn); }
+.badge-active, .badge-paid, .badge-public, .badge-relayed { background: var(--ok-soft); color: var(--ok); }
+.badge-suspended, .badge-refunded, .badge-inactive { background: var(--coral-soft); color: #A23A16; }
+.badge-deactivated, .badge-cancelled, .badge-archived, .badge-closed { background: #EFEFF1; color: #5B5E68; }
+.badge-private, .badge-unlisted { background: var(--navy-soft); color: var(--navy); }
+.badge-sold { background: var(--navy); color: var(--cream); }
+.badge-test { background: var(--lavender); color: #fff; }
+
+/* Forms */
+.field { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.field > label, .label { font-weight: 700; font-size: .88rem; color: var(--navy); }
+.hint { font-size: .8rem; color: var(--muted); }
+.req::after { content: " *"; color: #C2412D; }
+input[type=text], input[type=email], input[type=tel], input[type=password], input[type=number], input[type=date], input[type=search], select, textarea {
+  width: 100%; min-height: 42px; padding: .55em .8em; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; transition: border-color .15s, box-shadow .15s; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lavender); box-shadow: var(--focus); }
+input[type=tel], input[type=email], .input-ltr { direction: ltr; text-align: start; }
+html[dir=rtl] input[type=tel], html[dir=rtl] input[type=email], html[dir=rtl] .input-ltr { text-align: right; }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--bad); }
+.field-error { color: var(--bad); font-size: .82rem; font-weight: 600; }
+.check { display: flex; align-items: flex-start; gap: .6rem; font-weight: 500; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--navy); flex: none; }
+.radio-cards { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.radio-card { position: relative; display: block; border: 1.5px solid var(--line-strong); border-radius: var(--radius); padding: .8rem .95rem; background: var(--surface); cursor: pointer; }
+.radio-card input { position: absolute; opacity: 0; }
+.radio-card strong { display: block; color: var(--navy); }
+.radio-card span { font-size: .82rem; color: var(--muted); }
+.radio-card:has(input:checked) { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: var(--surface-2); }
+.radio-card:has(input:focus-visible) { box-shadow: var(--focus); }
+
+/* Alerts */
+.alert { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; border-radius: var(--radius); border: 1px solid; font-weight: 600; font-size: .92rem; margin-bottom: 1rem; }
+.alert-success { background: var(--ok-soft); border-color: #BFE3CD; color: #145C3B; }
+.alert-error { background: var(--bad-soft); border-color: #F3C3BE; color: #8C1D17; }
+.alert-info { background: var(--lavender-soft); border-color: #D9CDF2; color: #3E2B7D; }
+.alert-warn { background: var(--warn-soft); border-color: #F5D9A6; color: #6E4100; }
+.alert svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
