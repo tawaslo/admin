@@ -62,7 +62,7 @@ function toast(msg, bad = false) {
 function errText(e) {
   if (e instanceof GitHubError) {
     if (e.status === 401) return 'المفتاح مش شغّال أو انتهى. ادخل بمفتاح جديد.';
-    if (e.status === 403 || e.message === 'no-write') return 'المفتاح مالوش صلاحية على الريبو ده. اتأكد إنك اديته Contents: Read and write.';
+    if (e.status === 403 || e.message === 'no-write') return `المفتاح مالوش صلاحية تعديل. لازم يكون Resource owner = ${S.cfg.owner} و Contents = Read and write. اعمل مفتاح جديد من الإعدادات واخرج وادخل بيه.`;
     if (e.status === 404) return 'مش لاقي الريبو. اتأكد من اسم الحساب والريبو في الإعدادات، وإن المفتاح مديله الريبو ده.';
     if (e.status === 409 || e.status === 422) return 'البيانات اتغيرت من مكان تاني. هحمّل آخر نسخة، جرّب تاني.';
   }
