@@ -64,6 +64,21 @@ export class Repo {
     return r.content.sha;
   }
 
+  /** Creates many records in ONE commit (one site publish), e.g. a batch of blank codes. */
+  async createRecords(files, message) {
+    const ref = await this.req('GET', `/git/ref/heads/${this.branch}`);
+    const head = await this.req('GET', `/git/commits/${ref.object.sha}`);
+    const tree = await this.req('POST', '/git/trees', {
+      base_tree: head.tree.sha,
+      tree: files.map(({ code, data }) => ({ path: `records/${code}.json`, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' })),
+    });
+    const commit = await this.req('POST', '/git/commits', { message, tree: tree.sha, parents: [ref.object.sha] });
+    await this.req('PATCH', `/git/refs/heads/${this.branch}`, { sha: commit.sha });
+    const after = await this.req('GET', `/git/trees/${tree.sha}?recursive=1`);
+    const shas = new Map(after.tree.filter((t) => t.path.startsWith('records/')).map((t) => [t.path.slice(8, 18), t.sha]));
+    return files.map(({ code }) => ({ code, sha: shas.get(code) }));
+  }
+
   /** Latest run of the site's "Publish website" action. */
   async lastPublish() {
     const r = await this.req('GET', `/actions/workflows/publish.yml/runs?per_page=1&branch=${this.branch}`);

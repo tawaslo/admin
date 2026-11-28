@@ -1,7 +1,7 @@
 // Same record rules as the Tawaslo site (tools/lib/data.js + tools/lib/codes.js), for the browser.
 // The site's "Publish website" action checks every record again before publishing.
 
-export const STATUSES = ['active', 'hidden', 'retired'];
+export const STATUSES = ['active', 'hidden', 'retired', 'unassigned'];
 export const PERSONAL_FIELDS = ['name', 'whatsapp', 'links', 'backup_label', 'backup_whatsapp', 'away_message'];
 export const NAME_MAX = 30, LINKS_MAX = 5, LINK_LEN_MAX = 300, AWAY_MAX = 120, LABEL_MAX = 20;
 
@@ -102,6 +102,7 @@ export function validateRecord(d) {
     consent_confirmed: d.consent_confirmed === true,
     consent_date: str(d.consent_date),
   };
+  if (status === 'unassigned') return { errors, record: blankRecord() };
   if (status === 'retired') {
     return { errors, record: { ...out, name: '', links: [], backup_label: '', away_message: '' } };
   }
@@ -136,6 +137,9 @@ export function validateRecord(d) {
   else if (Date.parse(out.consent_date + 'T00:00:00Z') > Date.now() + 864e5) E('consent_date', 'التاريخ مينفعش يبقى في المستقبل');
   return { errors, record: Object.keys(errors).length ? undefined : out };
 }
+
+/** A blank code made in advance: printed and handed out later, details filled in when it is given to someone. */
+export const blankRecord = () => ({ status: 'unassigned', name: '', whatsapp: '', links: [], backup_label: '', backup_whatsapp: '', away_message: '', consent_confirmed: false, consent_date: '' });
 
 /** Retire = stop for good and erase the personal data from the current record. */
 export const retiredRecord = (r) => ({ status: 'retired', name: '', whatsapp: '', links: [], backup_label: '', backup_whatsapp: '', away_message: '', consent_confirmed: r.consent_confirmed === true, consent_date: r.consent_date || '' });

@@ -38,7 +38,7 @@ body { background: var(--mist); }
 .card-pad { padding: 18px 20px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .card-head h2 { font-size: 1rem; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .stat { padding: 16px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
 .stat b { display: block; font-size: 1.9rem; font-family: var(--font-latin); color: var(--night); line-height: 1.1; }
 .stat span { color: var(--muted); font-size: .86rem; font-weight: 600; }
@@ -88,6 +88,7 @@ body { background: var(--mist); }
 .st-active { background: var(--ok-soft); color: var(--ok); }
 .st-hidden { background: var(--warn-soft); color: var(--warn); }
 .st-retired { background: #EFEFF1; color: #5B5E68; }
+.st-unassigned { background: var(--coral-soft); color: #0B7590; }
 .st-broken { background: var(--bad-soft); color: var(--bad); }
 
 /* Forms */
