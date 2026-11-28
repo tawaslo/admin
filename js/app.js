@@ -397,7 +397,7 @@ function viewLogin() {
   <form id="login-form" novalidate>
     <div class="field"><label for="l-token">مفتاح الدخول (GitHub token)</label><input class="input-ltr" type="password" id="l-token" name="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><span class="field-error" hidden></span></div>
     <label class="check" style="margin-bottom:14px"><input type="checkbox" name="remember" checked><span>افتكرني على الجهاز ده</span></label>
-    <details class="more" style="margin-bottom:14px"><summary>الريبو (${esc(S.cfg.owner)}/${esc(S.cfg.repo)})</summary>
+    <details class="more" style="margin-bottom:14px"><summary>إعدادات متقدمة</summary>
       <div class="two"><div class="field"><label for="l-owner">الحساب</label><input class="input-ltr" type="text" id="l-owner" name="owner" value="${esc(S.cfg.owner)}"></div>
       <div class="field"><label for="l-repo">الريبو</label><input class="input-ltr" type="text" id="l-repo" name="repo" value="${esc(S.cfg.repo)}"></div></div>
     </details>
